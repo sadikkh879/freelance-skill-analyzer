@@ -4,9 +4,9 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-BASE_URL = "https://www.upwork.com/nx/search/jobs/?sort=recency&q="
+BASE_URL = "https://www.upwork.com/nx/search/jobs/?sort=recency&page=50&per_page=50&q="
 
-def get_job_links(driver, keyword, max_jobs=2):
+def get_job_links(driver, keyword, max_jobs=3):
     search_url = BASE_URL + keyword.replace(" ", "%20")
     print("Opening:", search_url)
     driver.get(search_url)
