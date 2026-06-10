@@ -1,12 +1,13 @@
+import random
 import time
 from bs4 import BeautifulSoup
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-BASE_URL = "https://www.upwork.com/nx/search/jobs/?sort=recency&page=50&per_page=50&q="
+BASE_URL = "https://www.upwork.com/nx/search/jobs/?amount=1000-&hourly_rate=20-&sort=recency&page=9&per_page=50&q="
 
-def get_job_links(driver, keyword, max_jobs=3):
+def get_job_links(driver, keyword, max_jobs=50):
     search_url = BASE_URL + keyword.replace(" ", "%20")
     print("Opening:", search_url)
     driver.get(search_url)
@@ -37,5 +38,5 @@ def get_job_links(driver, keyword, max_jobs=3):
 
 def load_job_page(driver, url):
     driver.get(url)
-    time.sleep(10)
+    time.sleep(random.uniform(4, 7))
     return driver.page_source
